@@ -1,0 +1,423 @@
+*{
+    text-decoration: none;
+    margin: 0;
+    padding: 0px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0px;
+    padding: 0px;
+    background-color: #ffff;
+    animation: fadeIn 1s ease-in;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.wrapper{
+    width: 1200px;
+    margin: auto;
+    position: relative;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    float: left;
+    font-family: "Poppins";
+    color:#c21c24;
+}
+
+.logo span{
+    color: #5571ec;
+}
+
+.hero {
+    background: url(https://img.freepik.com/free-vector/multiracial-raised-fists_23-2148607771.jpg?uid=R202634683&ga=GA1.1.1355118441.1748786936&semt=ais_items_boosted&w=740) no-repeat center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100dvh;
+}
+
+.hero .hero-content .container{
+    display: inline-block;
+}
+
+.hero .hero-content .container .text{
+    font-size: 30px;
+    border-right: 5px;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: 
+        typing 5s steps(20),
+        cursor .5s step-end infinite alternate;
+}
+
+.hero h1{
+    font-family: 'comic sans ms';
+    font-size: 45px;
+    font-weight: bold;
+    margin: 10px 10px 10px 10px;
+    color: bisque;
+    padding: 20px;
+    background-color: rgb(65, 10, 10);
+    border-radius: 30%;
+}
+
+.hero h2{
+    font-size: 20px;
+    margin: 20px 10px 10px 10px;
+    color: white;
+    padding: 20px;
+}
+
+.menu{
+    float: right;
+}
+
+nav{
+    width: 100%;
+    margin: auto;
+    display: flex;
+    line-height: 50px; /*rata dan seimbang di tngh*/
+    position: sticky;
+    top:0;
+    background: #e6baba;
+    z-index: 1;
+    border-bottom: 1px solid #ffedc9;
+}
+
+nav ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+nav ul li{
+    float: left;
+}
+
+nav ul li a{
+    color: black;
+    font-weight: bold;
+    text-align: center;
+    padding: 0px 16px 0px 16px;
+    text-decoration: none;
+}
+
+nav ul li a:hover{
+    text-decoration: underline;
+    color: rgb(100, 196, 191);
+}
+
+section{
+    margin: auto;
+    display: flex;
+    margin-bottom: 50px;
+}
+
+.kolom{
+    margin-top: 20px;
+    margin-left: 20px;
+}
+
+h2{
+    font-family: 'comic sans ms';
+    font-weight: 800;
+    font-size: 38px;
+    margin-bottom: 20px;
+    color:#E8C999;
+    width: 100%;
+    line-height: 50px;
+}
+
+p{
+    margin: 10px 0px 10px 0px;
+    padding: 10px 0px 10px 0px;
+}
+
+.tengah{
+    text-align: center;
+    width: 100%;
+}
+
+/*typing effect*/
+@keyframes typing{
+    from{
+        width:0;
+    }
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    max-width: 660px; /* 2 card x 300px + 1 gap */
+    margin: auto;
+}
+
+.card {
+    background-color: #e0a8a8;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    width: 300px;
+    padding: 20px;
+    transition: transform 0.3s;
+    text-align: center;
+}
+
+.card h2 {
+    text-align: center;
+    color: #992f2f;
+    font-size: 25px;
+}
+
+.card h4{
+    text-align: justify;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.button-wrapper {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    position: relative;
+    margin: 0px 0px 0px 10px;
+}
+
+.next-button{
+    padding: 15px 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+    background-image: linear-gradient(#ffaeec, rgb(238, 153, 168));
+    color: white;
+    cursor: pointer;
+}
+
+.next-button:hover {
+    background: pink;
+}
+
+.button{
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #e94921;
+    font-size: 25px;
+    color: #fff;
+    padding: 10px 10px;
+    text-decoration: none;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.button:hover{
+    background-color: #faa8a8;
+    color: black;
+}
+
+a.tbl-hijau{
+    background: #B8D576;
+    border-radius: 20px;
+    margin-top: 20px;
+    padding: 15px 20px 15px 20px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+a.tbl-hijau:hover{
+    background: #E3F0AF;
+    text-decoration: none;
+}
+
+a.tbl-pink{
+    background: linear-gradient(rgb(226, 88, 88), pink);
+    border-radius: 20px;
+    margin-top: 20px;
+    padding: 15px 20px 15px 20px;
+    color: blue;
+    cursor: pointer;
+    font-weight: bold;
+    float: left;
+}
+
+a.tbl-pink:hover{
+    background: #c21c24;
+    text-decoration: none;
+}
+
+.quiz-container {
+  max-width: 600px;
+  margin: auto;
+  background: hsl(0, 56%, 91%);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.question-block {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin: 5px 0;
+  cursor: pointer;
+}
+
+.quiz-container button {
+  background-color: #ff00dd;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: block;
+  margin: 20px auto 10px;
+}
+
+.quiz-container button:hover {
+  background-color: #ff8dcf;
+}
+
+.result {
+  font-size: 1.2em;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.warning {
+  color: red;
+  text-align: center;
+  font-weight: bold;
+}
+
+.comment-section {
+  margin: 50px 50px 50px 50px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.comment-section h2 {
+  text-align: center;
+}
+
+.comment-form textarea {
+  width: 100%;
+  height: 100px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.comment-form button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #fc8dc4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.comment-form button:hover {
+  background-color: #ffcde4;
+  color: black;
+}
+
+.comments-display {
+  margin-top: 30px;
+}
+
+.comment {
+  background-color: #ffebeb;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+.comment-actions {
+  margin-top: 10px;
+}
+
+.comment-actions button {
+  margin-right: 5px;
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #ffebeb;
+}
+
+.comment-actions button:hover {
+  opacity: 0.9;
+  background-color: #e79f9f;
+}
+
+.reply-box {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+.reply-box button{
+  margin-right: 5px;
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #ffebeb;
+}
+
+#tentang{
+    padding: 20px 20px 20px 20px;
+}
+
+.footer{
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    margin: auto;
+}
+
+.footer-section{
+    width: 50%;
+    margin: 0 auto;
+}
+
+.footer-section h1{
+    font-family: 'comic sans ms';
+    color: brown;
+}
+
+.footer img{
+    margin-right: 10px;
+    border-radius: 50px;
+}
+
+.footer h4{
+    text-align: justify;
+}
+
+@media (max-width: 768px) {
+    .item {
+      flex: 1 1 100%;
+    }
+  }

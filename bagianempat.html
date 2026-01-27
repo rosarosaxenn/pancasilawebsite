@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seberapa Toleran Kamu?</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="gambar/logopancasila.jpg">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+  <nav>
+        <div class="wrapper">
+            <div class="logo" data-aos="fade-up-right">belajar<span>aja</span></div>
+        </div>
+    </nav>
+
+  <div class="quiz-container" data-aos="zoom-in">
+    <h1>Quiz: Seberapa Toleran Kamu?</h1>
+    <div id="quiz"></div>
+    <button id="submit">Lihat Hasil</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "Apa arti toleransi menurutmu?",
+        options: [
+          "Membiarkan orang lain asal tidak mengganggu",
+          "Menghormati perbedaan walau kadang tidak setuju",
+          "Menghargai perbedaan dan tetap menjalin hubungan baik"
+        ],
+        score: [0, 1, 2]
+      },
+      {
+        question: "Kamu melihat seseorang berbeda agama sedang beribadah di dekatmu. Apa yang kamu lakukan?",
+        options: [
+          "Menjauh karena merasa tidak nyaman",
+          "Mengamati dengan penasaran",
+          "Menghormati dan tetap melakukan aktivitas seperti biasa"
+        ],
+        score: [0, 1, 2]
+      },
+      {
+        question: "Temanmu berbeda suku dan gaya bicaranya agak aneh menurutmu. Kamu akan:",
+        options: [
+          "Menjauhinya secara perlahan",
+          "Berusaha mengenalnya lebih jauh",
+          "Menghargainya dan tetap berteman seperti biasa"
+        ],
+        score: [0, 1, 2]
+      },
+      {
+        question: "Bagaimana pendapatmu tentang perbedaan pendapat dalam diskusi?",
+        options: [
+          "Harus satu pendapat biar nggak ribut",
+          "Boleh beda, asal jangan berlebihan",
+          "Wajar dan sehat, asal saling menghargai"
+        ],
+        score: [0, 1, 2]
+      },
+      {
+        question: "Bagaimana sikapmu jika ada teman beda agama yang merayakan hari besar keagamaannya?",
+        options: [
+            "Biasa saja, itu urusannya sendiri",
+            "Mengucapkan selamat meski nggak terlalu paham",
+            "Ikut menghormati dan menunjukkan dukungan"
+        ],
+        score: [0, 1, 2]
+      }
+    ];
+
+    const quizEl = document.getElementById('quiz');
+    const submitBtn = document.getElementById('submit');
+    const resultEl = document.getElementById('result');
+
+    quizData.forEach((q, index) => {
+      const questionDiv = document.createElement('div');
+      questionDiv.classList.add('question-block');
+      questionDiv.innerHTML = `<p>${index + 1}. ${q.question}</p>`;
+
+      q.options.forEach((opt, i) => {
+        const id = `q${index}_opt${i}`;
+        questionDiv.innerHTML += `
+          <label>
+            <input type="radio" name="q${index}" value="${q.score[i]}">
+            ${opt}
+          </label><br>`;
+      });
+
+      quizEl.appendChild(questionDiv);
+    });
+
+    submitBtn.addEventListener('click', () => {
+      let totalScore = 0;
+      let answered = 0;
+
+      quizData.forEach((q, index) => {
+        const options = document.getElementsByName(`q${index}`);
+        options.forEach(opt => {
+          if (opt.checked) {
+            totalScore += parseInt(opt.value);
+            answered++;
+          }
+        });
+      });
+
+      if (answered < quizData.length) {
+        resultEl.innerHTML = "<p class='warning'>Silakan jawab semua pertanyaan dulu!</p>";
+        return;
+      }
+
+      let resultText = "";
+      if (totalScore <= 2) {
+        resultText = "👀 Kamu masih perlu belajar memahami dan menerima perbedaan.";
+      } else if (totalScore <= 4) {
+        resultText = "🙂 Kamu cukup toleran, tapi masih bisa ditingkatkan.";
+      } else {
+        resultText = "🌈 Kamu sangat toleran! Dunia butuh lebih banyak orang sepertimu.";
+      }
+
+      resultEl.innerHTML = `<p class="result">${resultText}</p>`;
+    });
+  </script>
+    <div class="button-wrapper">
+        <button class="next-button">
+            <a href="beranda.html">Kembali</a>
+        </button>
+    </div>
+<!-- Tambahkan ini sebelum tag -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+</body>
+</html>

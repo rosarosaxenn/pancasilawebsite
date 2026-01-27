@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>belajaraja</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="gambar/logopancasila.jpg">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <div class="wrapper">
+            <div class="logo" data-aos="fade-up-right">belajar<span>aja</span></div>
+            <div class="menu" data-aos="fade-up-left">
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="#belajar">Belajar</a></li>
+                    <li><a href="#tentang">Tentang</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="wrapper">
+        <!--untuk halaman utama-->
+         <section id="utama" data-aos="fade-up">
+            <img src="https://img.freepik.com/premium-vector/group-people-traditional-costume-celebrate-indonesia-independence-day_131454-851.jpg?uid=R202634683&ga=GA1.1.1355118441.1748786936&semt=ais_hybrid&w=740"/>
+                <div class="kolom">
+                    <h2>Persatuan dalam Perbedaan</h2>
+                    <h4>"Persatuan untuk menjadi nyata harus tahan terhadap tekanan terberat tanpa putus."<br>- Mahatma Gandhi</h4>
+                    <p><a href="bagiansatu.html" class="tbl-hijau">Selengkapnya</a></p>
+                </div>
+          </section>
+
+        <section id="utama" data-aos="fade-up">
+            <div class="kolom">
+                <h2>Realita saat ini</h2>
+                <h4>Saat ini, penerapan nilai-nilai pancasila sudah mulai menurun. Bagaimana dinamikanya?</h4>
+                <p><a href="bagiandua.html" class="tbl-hijau">Selengkapnya</a></p>
+            </div>
+            <img src="https://img.freepik.com/free-vector/people-with-technology-devices-including-laptops-zoom-en-people-with-technology-devices-including-laptops-es-sp-mark-as-item-premium-cat_23-2148453655.jpg?uid=R202634683&ga=GA1.1.1355118441.1748786936&semt=ais_hybrid&w=740" width="550"/>
+        </section>
+
+        <section id="utama" data-aos="fade-up">
+            <img src="https://img.freepik.com/premium-vector/set-indonesian-character-independence-day-illustration_823200-542.jpg?uid=R202634683&ga=GA1.1.1355118441.1748786936&semt=ais_items_boosted&w=740" width="700"/>
+                <div class="kolom">
+                    <h2>Tokoh yang menyuarakan toleransi</h2>
+                    <h4>Mari melihat tokoh-tokoh yang menyuarakan toleransi dan persatuan</h4>
+                    <p><a href="bagiantiga.html" class="tbl-hijau">Lihat</a></p>
+                </div>
+          </section>
+
+        <section id="utama" data-aos="fade-up">
+            <div class="kolom">
+                <h2>Seberapa toleran sih kamu?</h2>
+                <h4>Yuk coba kuisnya</h4>
+                <p><a href="bagianempat.html" class="tbl-hijau">Kerjakan Sekarang</a></p>
+            </div>
+            <img src="https://img.freepik.com/free-vector/end-school-concept-illustration_114360-9198.jpg?uid=R202634683&ga=GA1.1.1355118441.1748786936&semt=ais_items_boosted&w=740" width="550"/>
+        </section>
+
+        <section id="utama" data-aos="fade-up">
+            <img src="https://img.freepik.com/free-vector/group-young-people-waving-hand_23-2148361692.jpg?uid=R202634683&ga=GA1.1.1355118441.1748786936&semt=ais_items_boosted&w=740"/>
+                <div class="kolom">
+                    <h2>Menghadapi tantangan persatuan bangsa</h2>
+                    <h4>Apa yang bisa dilakukan mahasiswa dan pelajar?</h4>
+                    <p><a href="bagianlima.html" class="tbl-hijau">Selengkapnya</a></p>
+                </div>
+          </section>
+
+        <div class="comment-section" data-aos="fade-up">
+            <h2>Bagaimana kamu menjaga persatuan di lingkunganmu?</h2>
+                <div class="comment-form">
+                    <textarea id="commentInput" placeholder="Tulis komentar Anda..."></textarea>
+                        <button onclick="postComment()">Kirim</button>
+                </div>
+                <div class="comments-display" id="commentsDisplay">
+                <!-- Komentar akan tampil di sini -->
+                </div>  
+        </div>
+
+        <script>
+            function postComment(parentId = null, isReply = false) {
+                const input = parentId ? document.getElementById(`replyInput-${parentId}`) : document.getElementById('commentInput');
+                const commentText = input.value.trim();
+                    if (commentText === "") {
+                        alert("Komentar tidak boleh kosong!");
+                        return;
+                    }
+
+                const commentBox = document.createElement('div');
+                commentBox.className = 'comment';
+                const id = Date.now(); // Unique ID untuk nested reply
+                commentBox.innerHTML = `
+                <p class="comment-text">${commentText}</p>
+                <div class="comment-actions">
+                    <button onclick="editComment(this)">Edit</button>
+                    <button onclick="deleteComment(this)">Hapus</button>
+                    <button onclick="replyComment(this)">Balas</button>
+                </div>
+                <div class="reply-box" id="replies-${id}"></div>
+                `;
+
+                    if (parentId) {
+                        const parentReplies = document.getElementById(`replies-${parentId}`);
+                            if (parentReplies) {
+                                parentReplies.appendChild(commentBox);
+                            }
+                            input.value = "";
+                    } else {
+                        document.getElementById('commentsDisplay').appendChild(commentBox);
+                        input.value = "";
+                    }
+            }
+
+        function deleteComment(btn) {
+            if (confirm("Apakah Anda yakin ingin menghapus komentar ini?")) {
+                const comment = btn.closest('.comment');
+                comment.remove();
+            }
+        }
+
+        function editComment(btn) {
+            const comment = btn.closest('.comment');
+            const textElem = comment.querySelector('.comment-text');
+            const originalText = textElem.textContent;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = originalText;
+            textarea.style.width = "100%";
+            textarea.style.marginTop = "10px";
+
+            const saveBtn = document.createElement('button');
+            saveBtn.textContent = "Simpan";
+            saveBtn.style.marginTop = "5px";
+            saveBtn.onclick = function () {
+                if (textarea.value.trim() === "") {
+                    alert("Komentar tidak boleh kosong!");
+                    return;
+                }
+            textElem.textContent = textarea.value;
+            textElem.style.display = "block";
+            textarea.remove();
+            saveBtn.remove();
+            };
+
+        comment.insertBefore(textarea, textElem);
+        comment.insertBefore(saveBtn, textElem);
+        textElem.style.display = "none";
+        }
+
+        function replyComment(btn) {
+            const comment = btn.closest('.comment');
+            const replyBox = comment.querySelector('.reply-box');
+
+            // Hindari membuat textarea lebih dari satu
+            if (replyBox.querySelector('textarea')) return;
+
+            const textarea = document.createElement('textarea');
+            textarea.placeholder = "Tulis balasan...";
+            textarea.style.width = "100%";
+            textarea.style.marginTop = "10px";
+
+            const replyBtn = document.createElement('button');
+            replyBtn.textContent = "Kirim Balasan";
+            replyBtn.style.marginTop = "5px";
+
+            replyBtn.onclick = function () {
+                const replyText = textarea.value.trim();
+                    if (replyText === "") {
+                        alert("Balasan tidak boleh kosong!");
+                        return;
+                    }
+
+                const replyCommentBox = document.createElement('div');
+                replyCommentBox.className = 'comment';
+                const replyId = Date.now();
+                replyCommentBox.innerHTML = `
+                    <p class="comment-text">${replyText}</p>
+                        <div class="comment-actions">
+                            <button onclick="editComment(this)">Edit</button>
+                            <button onclick="deleteComment(this)">Hapus</button>
+                            <button onclick="replyComment(this)">Balas</button>
+                        </div>
+                    <div class="reply-box" id="replies-${replyId}"></div>
+                `;
+
+                replyBox.appendChild(replyCommentBox);
+                textarea.remove();
+                replyBtn.remove();
+            };
+            replyBox.appendChild(textarea);
+            replyBox.appendChild(replyBtn);
+        }
+        </script>
+
+        <div id="tentang" data-aos="fade-up">
+            <div class="footer">
+                <div class="footer-section">
+                    <h1 class="text">Biodata Penulis</h1>
+                    <h4>
+                        Halo.. Nama saya Rosa Xennia Juliana Parapat..
+                        <br><i>
+                            Saya memilih tema Persatuan dalam Perbedaan karena saya percaya bahwa keberagaman adalah kekuatan utama bangsa Indonesia dalam menghadapi berbagai tantangan.
+                        Dalam kehidupan bermasyarakat, kita berasal dari latar belakang suku, budaya, agama, dan pandangan hidup yang berbeda-beda. 
+                        Namun, perbedaan itu memperkaya, memperluas wawasan, dan membentuk harmoni ketika dijalin dengan rasa saling menghargai. Melalui tema ini, saya ingin mengangkat nilai-nilai toleransi,
+                        empati, dan kolaborasi sebagai fondasi untuk membangun Indonesia yang lebih kuat dan bersatu.<br>
+                        <br>Semoga website ini tidak hanya menjadi informasi, tapi juga inspirasi bahwa kita bisa berbeda, namun tetap berjalan bersama. 
+                        Mari saling menghargai, membuka hati, dan menjaga semangat persatuan demi masa depan yang lebih damai dan inklusif.
+                        </i>
+                    </h4>
+                </div>
+                <img src="gambar/rosa.jpg" width="500" height="320"/>
+            </div>
+        </div>
+    </div>
+<!-- Tambahkan ini sebelum tag -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+</body>
+</html>
